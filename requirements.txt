@@ -1,0 +1,8 @@
+psycopg[binary]
+pgvector
+pypdf
+tiktoken
+python-dotenv
+google-genai
+fastapi
+uvicorn
