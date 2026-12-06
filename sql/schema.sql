@@ -23,7 +23,7 @@ create table if not exists chunks (
   content     text   not null,             -- the chunk text itself
   page        int,                         -- page number, for citations
   metadata    jsonb default '{}'::jsonb,   -- anything extra (token count, ...)
-  embedding   vector(1024),                -- mistral-embed output: 1024 numbers
+  embedding   vector(1024),                -- Gemini embedding: 1024 numbers
   -- keyword-search version of the content, maintained by Postgres automatically
   fts         tsvector generated always as (to_tsvector('english', content)) stored
 );

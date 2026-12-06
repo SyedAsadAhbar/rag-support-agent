@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Florida Insurance Agency · AI Support Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f2a43; --navy-2:#173b5c; --sea:#1f8a8a; --sea-soft:#e3f2f1;
+    --sun:#f2a541; --ink:#1d2733; --muted:#5d6b7a; --line:#e4e8ee; --bg:#fbfaf7;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--navy);line-height:1.15}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  section{padding:80px 0}
+  .eyebrow{color:var(--sea);font-weight:600;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+  .section-title{font-size:2.1rem;margin-bottom:14px}
+  .lead{color:var(--muted);max-width:620px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:Fraunces,serif;font-weight:700;font-size:1.2rem;color:var(--navy);display:flex;gap:10px;align-items:center}
+  .logo-mark{width:34px;height:34px;border-radius:9px;background:var(--navy);display:grid;place-items:center;color:var(--sun);font-size:1.1rem}
+  .nav-links{display:flex;gap:28px;font-size:.95rem;color:var(--muted)}
+  .nav-links a:hover{color:var(--navy)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.95rem;border:none;cursor:pointer;transition:transform .15s, box-shadow .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--navy);color:#fff;box-shadow:0 6px 18px rgba(15,42,67,.25)}
+  .btn-ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+  .btn-sun{background:var(--sun);color:var(--navy)}
+
+  /* hero */
+  .hero{padding:90px 0 70px;background:
+      radial-gradient(900px 400px at 85% 10%, rgba(31,138,138,.12), transparent 60%),
+      radial-gradient(700px 300px at 0% 100%, rgba(242,165,65,.12), transparent 60%)}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .badge{display:inline-block;background:var(--sea-soft);color:var(--sea);font-weight:600;font-size:.8rem;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:3.3rem;margin-bottom:18px}
+  .hero h1 em{font-style:normal;color:var(--sea)}
+  .hero p{font-size:1.1rem;color:var(--muted);margin-bottom:30px;max-width:520px}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 20px 50px rgba(15,42,67,.08)}
+  .hero-card h3{font-size:1.1rem;margin-bottom:14px}
+  .fact{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+  .fact:last-child{border:none}
+  .fact span:first-child{color:var(--muted)}
+  .fact span:last-child{font-weight:600;color:var(--navy);text-align:right}
+
+  /* coverage */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:border-color .2s, transform .2s}
+  .card:hover{border-color:var(--sea);transform:translateY(-2px)}
+  .card .ico{font-size:1.6rem;margin-bottom:12px}
+  .card h3{font-size:1.15rem;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.93rem}
+
+  /* why */
+  .why{background:var(--navy);color:#dbe6f0}
+  .why h2{color:#fff}
+  .why .lead{color:#a9bccd}
+  .why .grid .card{background:var(--navy-2);border-color:#24506f}
+  .why .grid .card h3{color:#fff}
+  .why .grid .card p{color:#a9bccd}
+  .risks{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .risks span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:7px 14px;border-radius:999px;font-size:.88rem}
+
+  /* offices */
+  .office h3{margin-bottom:4px}
+  .office .addr{color:var(--muted);font-size:.93rem;margin-bottom:12px}
+  .office .phone{font-weight:600;color:var(--sea);display:block;margin-bottom:14px}
+  .hours{font-size:.88rem;border-top:1px solid var(--line);padding-top:12px}
+  .hours div{display:flex;justify-content:space-between;padding:3px 0}
+  .hours div span:first-child{color:var(--muted)}
+  .note{color:var(--muted);font-size:.9rem;margin-top:18px}
+
+  /* cta + footer */
+  .cta{text-align:center;background:var(--sea-soft);border-radius:24px;padding:56px 24px;margin:0 24px}
+  .cta h2{font-size:2rem;margin-bottom:10px}
+  .cta p{color:var(--muted);margin-bottom:24px}
+  footer{padding:40px 0;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin-top:80px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  /* ===== chat widget ===== */
+  .chat-fab{position:fixed;right:24px;bottom:24px;z-index:50;width:62px;height:62px;border-radius:50%;border:none;cursor:pointer;
+    background:var(--navy);color:#fff;font-size:1.6rem;box-shadow:0 10px 30px rgba(15,42,67,.35);transition:transform .2s}
+  .chat-fab:hover{transform:scale(1.06)}
+  .chat-fab .dot{position:absolute;top:6px;right:6px;width:13px;height:13px;border-radius:50%;background:var(--sun);border:2px solid var(--navy)}
+  .chat{position:fixed;right:24px;bottom:100px;z-index:50;width:380px;height:560px;max-height:calc(100vh - 130px);
+    background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(15,42,67,.25);display:flex;flex-direction:column;overflow:hidden;
+    opacity:0;transform:translateY(16px) scale(.98);pointer-events:none;transition:opacity .2s, transform .2s}
+  .chat.open{opacity:1;transform:none;pointer-events:auto}
+  .chat-head{background:var(--navy);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px}
+  .chat-head .av{width:38px;height:38px;border-radius:50%;background:var(--sun);color:var(--navy);display:grid;place-items:center;font-weight:700}
+  .chat-head b{display:block;font-size:.98rem}
+  .chat-head small{color:#a9bccd;font-size:.78rem}
+  .chat-head button{margin-left:auto;background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer;opacity:.8}
+  .msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;background:#f7f8fa}
+  .msg{max-width:85%;padding:11px 14px;border-radius:16px;font-size:.92rem;line-height:1.5;word-wrap:break-word}
+  .msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+  .msg.user{background:var(--sea);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  .msg.err{background:#fff4f2;border-color:#f3c9c0;color:#8a3324}
+  .src{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .src span{font-size:.72rem;background:var(--sea-soft);color:var(--sea);padding:2px 8px;border-radius:999px;font-weight:600}
+  .typing{display:flex;gap:4px;padding:14px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:#9aa7b4;animation:b 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes b{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px;background:#f7f8fa}
+  .chips button{font:inherit;font-size:.8rem;background:#fff;border:1px solid var(--line);color:var(--navy);padding:6px 12px;border-radius:999px;cursor:pointer}
+  .chips button:hover{border-color:var(--sea);color:var(--sea)}
+  .chat form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+  .chat input{flex:1;font:inherit;font-size:.93rem;border:1px solid var(--line);border-radius:999px;padding:11px 16px;outline:none}
+  .chat input:focus{border-color:var(--sea)}
+  .chat form button{width:44px;height:44px;border-radius:50%;border:none;background:var(--navy);color:#fff;font-size:1.1rem;cursor:pointer}
+  .chat form button:disabled{opacity:.4;cursor:default}
+
+  @media (max-width:860px){
+    .hero .wrap{grid-template-columns:1fr}
+    .hero h1{font-size:2.5rem}
+    .grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .chat{right:12px;left:12px;width:auto;bottom:96px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#"><span class="logo-mark">☀</span>Florida Insurance Agency</a>
+    <div class="nav-links">
+      <a href="#coverage">Coverage</a><a href="#why">Why us</a><a href="#offices">Offices</a>
+    </div>
+    <a class="btn btn-primary" href="tel:+18509949211">(850) 994-9211</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge">Independent agency · Serving Florida since 1993</span>
+      <h1>Insurance built for <em>Florida</em> life.</h1>
+      <p>Hurricanes, floods, roof rules, rising rebuild costs. We compare top-rated carriers so your home, car and business are covered the right way.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary" onclick="openChat()">💬 Ask our assistant</button>
+        <a class="btn btn-ghost" href="#offices">Find an office</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>At a glance</h3>
+      <div class="fact"><span>Agency type</span><span>Independent</span></div>
+      <div class="fact"><span>Carriers</span><span>Multiple top-rated</span></div>
+      <div class="fact"><span>Offices</span><span>Pace · Pensacola · Lakeland</span></div>
+      <div class="fact"><span>Main phone</span><span>(850) 994-9211</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="coverage">
+  <div class="wrap">
+    <div class="eyebrow">Coverage</div>
+    <h2 class="section-title">Protection for every part of life</h2>
+    <p class="lead">Personal and commercial policies, compared across multiple carriers.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">🏠</div><h3>Home & Condo</h3><p>Homeowner, condo and renters policies matched to your property and budget.</p></div>
+      <div class="card"><div class="ico">🌊</div><h3>Flood</h3><p>Standard home policies usually exclude flood. Get a dedicated flood quote.</p></div>
+      <div class="card"><div class="ico">🚗</div><h3>Auto</h3><p>Liability, collision, comprehensive, roadside and uninsured motorist coverage.</p></div>
+      <div class="card"><div class="ico">❤️</div><h3>Life</h3><p>Protect income, mortgage, education costs and long-term family needs.</p></div>
+      <div class="card"><div class="ico">🏢</div><h3>Commercial</h3><p>Property, liability, umbrella, commercial auto and workers' comp.</p></div>
+      <div class="card"><div class="ico">⛵</div><h3>Boat, RV & more</h3><p>Boat, motorcycle, RV and umbrella insurance quotes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--sun)">Why an independent agent</div>
+    <h2 class="section-title">Florida insurance is different</h2>
+    <p class="lead">These risks affect what coverage you can get and what it costs. An independent agent shops several insurers for you.</p>
+    <div class="risks">
+      <span>Hurricanes & wind</span><span>Flooding</span><span>Roof age rules</span><span>Rising rebuild costs</span><span>Severe weather claims</span><span>Underwriting changes</span>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Compare carriers</h3><p>Plans from several insurers side by side, not just one company's.</p></div>
+      <div class="card"><h3>Local, licensed agents</h3><p>Real people in Pace, Pensacola and Lakeland who explain your options clearly.</p></div>
+      <div class="card"><h3>Here as life changes</h3><p>A new home, a new car or a new business. Your coverage grows with you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="offices">
+  <div class="wrap">
+    <div class="eyebrow">Offices</div>
+    <h2 class="section-title">Visit or call us</h2>
+    <div class="grid">
+      <div class="card office"><h3>Pace</h3><p class="addr">3763 US-90, Pace, FL 32571</p><a class="phone" href="tel:+18509949211">(850) 994-9211</a>
+        <div class="hours"><div><span>Mon–Thu</span><span>9:00 AM – 5:00 PM</span></div><div><span>Friday</span><span>9:00 AM – 1:00 PM</span></div></div></div>
+      <div class="card office"><h3>Downtown Pensacola</h3><p class="addr">17 W Government St, Suite A, Pensacola, FL 32502</p><a class="phone" href="tel:+18509728070">(850) 972-8070</a>
+        <div class="hours"><div><span>Mon–Thu</span><span>8:00 AM – 5:00 PM</span></div><div><span>Friday</span><span>9:00 AM – 1:00 PM</span></div></div></div>
+      <div class="card office"><h3>Lakeland</h3><p class="addr">609 Mid Florida Dr #1, Lakeland, FL 33813</p><a class="phone" href="tel:+18632156169">(863) 215-6169</a>
+        <div class="hours"><div><span>Mon–Thu</span><span>9:00 AM – 5:00 PM</span></div><div><span>Friday</span><span>9:00 AM – 1:00 PM</span></div></div></div>
+    </div>
+    <p class="note">All offices close for lunch 12:30–1:30 PM, Monday through Thursday.</p>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>Have a question right now?</h2>
+  <p>Our AI assistant answers from the agency guide and tells you which page it used.</p>
+  <button class="btn btn-sun" onclick="openChat()">💬 Start a chat</button>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Portfolio demo of a RAG support assistant, built from the agency's public information. Not affiliated with Florida Insurance Agency.</span>
+    <span>Python · Gemini · Supabase pgvector</span>
+  </div>
+</footer>
+
+<!-- ===== chat widget ===== -->
+<button class="chat-fab" id="fab" aria-label="Open chat" onclick="toggleChat()">💬<span class="dot"></span></button>
+
+<div class="chat" id="chat" role="dialog" aria-label="Support chat">
+  <div class="chat-head">
+    <div class="av">FI</div>
+    <div><b>Support Assistant</b><small>Answers from the agency guide</small></div>
+    <button aria-label="Close chat" onclick="toggleChat()">×</button>
+  </div>
+  <div class="msgs" id="msgs">
+    <div class="msg bot">Hi! 👋 I can answer questions about coverage, offices, hours and services. What would you like to know?</div>
+  </div>
+  <div class="chips" id="chips">
+    <button>Lakeland office hours?</button>
+    <button>Do you offer flood insurance?</button>
+    <button>Do you insure restaurants?</button>
+  </div>
+  <form id="form">
+    <input id="input" placeholder="Type your question…" autocomplete="off" maxlength="500">
+    <button id="send" aria-label="Send">➤</button>
+  </form>
+</div>
+
+<script>
+  const chat = document.getElementById('chat');
+  const msgs = document.getElementById('msgs');
+  const input = document.getElementById('input');
+  const send = document.getElementById('send');
+  const fab = document.getElementById('fab');
+
+  function toggleChat(){ chat.classList.toggle('open'); fab.querySelector('.dot')?.remove(); if (chat.classList.contains('open')) input.focus(); }
+  function openChat(){ if (!chat.classList.contains('open')) toggleChat(); }
+
+  // Make the bot's text safe to insert, then allow **bold** and line breaks
+  function format(text){
+    const safe = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    return safe.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+  }
+
+  function addMsg(html, cls){
+    const el = document.createElement('div');
+    el.className = 'msg ' + cls;
+    el.innerHTML = html;
+    msgs.appendChild(el);
+    msgs.scrollTop = msgs.scrollHeight;
+    return el;
+  }
+
+  async function ask(question){
+    document.getElementById('chips').style.display = 'none';
+    addMsg(format(question), 'user');
+    const typing = addMsg('<div class="typing"><i></i><i></i><i></i></div>', 'bot');
+    typing.style.padding = '0';
+    send.disabled = true;
+
+    try {
+      // ↓ the only link between the page and the RAG system
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({question})
+      });
+      const data = await res.json();
+      typing.remove();
+      if (!res.ok) throw new Error(data.detail || 'Request failed');
+
+      const pages = data.pages.length
+        ? '<div class="src">' + data.pages.map(p => `<span>📄 Guide p.${p}</span>`).join('') + '</div>' : '';
+      addMsg(format(data.answer) + pages, 'bot');
+    } catch (err) {
+      typing.remove();
+      addMsg(format(typeof err.message === 'string' ? err.message : 'Something went wrong.'), 'bot err');
+    } finally {
+      send.disabled = false;
+      input.focus();
+    }
+  }
+
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const q = input.value.trim();
+    if (!q || send.disabled) return;
+    input.value = '';
+    ask(q);
+  });
+  document.querySelectorAll('#chips button').forEach(b => b.addEventListener('click', () => ask(b.textContent)));
+</script>
+</body>
+</html>
