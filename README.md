@@ -67,6 +67,7 @@ rag/
   setup_db.py           applies sql/schema.sql
 web/
   server.py             FastAPI: serves the site + POST /api/chat -> rag.answer()
+  whatsapp.py           WhatsApp Cloud API webhook: same RAG answers, over WhatsApp
   static/index.html     one-page website with a floating chat widget
 ```
 
@@ -91,6 +92,43 @@ python -m rag.ask --show-sources "What are the Lakeland office hours?"
 python -m rag.ask                   # interactive chat
 uvicorn web.server:app --reload     # website + chat at http://localhost:8000
 ```
+
+## WhatsApp (Meta Cloud API)
+
+The same assistant answers on WhatsApp. Flow:
+
+```
+Customer's WhatsApp -> Meta -> POST /webhook/whatsapp -> rag.answer() -> Graph API -> Customer
+```
+
+- **Verification:** Meta calls `GET /webhook/whatsapp` once with your verify token; the server echoes the challenge.
+- **Security:** every incoming call is checked against its `X-Hub-Signature-256` (HMAC of the body with your App Secret). Forged calls get 401.
+- **Speed:** on a normal server it replies 200 to Meta at once and answers in the background (Meta re-sends slow webhooks). On Vercel, where a function can be frozen once it responds, it answers first, then replies 200. Duplicate message IDs are ignored.
+- **Formatting:** `**bold**` becomes WhatsApp `*bold*`, and bullets become `•`.
+
+**Setup**
+
+1. [developers.facebook.com](https://developers.facebook.com) -> **Create app** -> type **Business** -> add the **WhatsApp** product.
+2. **WhatsApp -> API Setup**: copy the **temporary access token** and the **Phone number ID**. Add your own number under **To** and verify it (test numbers can only message verified recipients).
+3. **App settings -> Basic**: copy the **App secret**.
+4. Add to `.env`:
+   ```
+   WHATSAPP_TOKEN=...
+   WHATSAPP_PHONE_NUMBER_ID=...
+   WHATSAPP_VERIFY_TOKEN=any-secret-you-choose
+   META_APP_SECRET=...
+   ```
+5. Give the server a public HTTPS URL (Meta can't reach localhost), either:
+   - **Vercel:** deploy this repo (`index.py` + `vercel.json` are the entrypoint) and add the four values above, plus `GEMINI_API_KEY` and `DATABASE_URL`, under **Settings -> Environment Variables**.
+   - **Tunnel, for local testing:**
+     ```
+     uvicorn web.server:app --port 8000
+     cloudflared tunnel --url http://localhost:8000
+     ```
+6. **WhatsApp -> Configuration -> Webhook**: Callback URL `https://<your-domain>/webhook/whatsapp`, Verify token = your `WHATSAPP_VERIFY_TOKEN`. Click **Verify and save**, then **Manage** -> subscribe to **messages**.
+7. Message the test number from your phone.
+
+The temporary token expires after 24 hours. For a lasting setup, create a **System User** token in Business Settings.
 
 ## Ideas to extend
 

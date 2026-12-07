@@ -10,9 +10,11 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from rag.answer import answer
+from web.whatsapp import router as whatsapp_router
 
 STATIC = Path(__file__).parent / "static"
 app = FastAPI(title="Florida Insurance Agency support bot")
+app.include_router(whatsapp_router)  # WhatsApp webhook: /webhook/whatsapp
 
 
 class ChatRequest(BaseModel):
